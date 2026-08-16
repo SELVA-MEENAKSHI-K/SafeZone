@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #f97316;
+  --color-primary-dark: #c2410c;
+  --color-primary-light: #fdba74;
+
+  --color-secondary: #d4af37;
+  --color-secondary-dark: #a3801f;
+  --color-secondary-light: #f4d675;
+
+  --color-accent: #eab308;
+  --color-accent-dark: #b45309;
+  --color-accent-light: #fde68a;
+
+  --color-gold: #d4af37;
+  --color-gold-dark: #9c7a1f;
+  --color-gold-light: #f5e1a4;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --color-darkbg: #08070c;
+  --color-darkbg-card: #14100b;
+  --color-darkbg-border: #2a2013;
+
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Poppins', sans-serif;
+}
+
+/* Custom scrollbars and base overrides */
+@layer base {
+  body {
+    background-color: #08070c; /* bg-darkbg default */
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(249, 115, 22, 0.10), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 20%, rgba(212, 175, 55, 0.09), transparent 60%);
+    background-attachment: fixed;
+    color: #fdf6e9; /* warm off-white */
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Poppins', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  body.dark {
+    background-color: #08070c; /* darkbg */
+    color: #fdf6e9;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#f97316, #d4af37);
+}
+
+/* Glassmorphism styling */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass {
+  background: rgba(20, 16, 11, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Gold-orange text gradient, for headings/logo */
+.text-gold-gradient {
+  background-image: linear-gradient(90deg, #f97316 0%, #eab308 45%, #d4af37 75%, #fde68a 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 5s linear infinite;
+}
+
+@keyframes gold-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Animations */
+@keyframes pulse-danger {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.animate-pulse-danger {
+  animation: pulse-danger 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-safe {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(212, 175, 55, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+.animate-pulse-safe {
+  animation: pulse-safe 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Ambient particle drift, used by floating awareness-glow orbs */
+@keyframes particle-drift {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  50%  { transform: translate(26px, -38px) scale(1.4); opacity: 0.9; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+}
+
+.animate-particle-drift {
+  animation: particle-drift 5s ease-in-out infinite;
+}
+
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.4); opacity: 0.95; }
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Safety Lab Overhaul CSS Classes */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-medium {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-4deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 4.5s ease-in-out infinite;
+}
+
+@keyframes border-glow-orange {
+  0%, 100% { border-color: rgba(249, 115, 22, 0.35); box-shadow: 0 0 12px rgba(249, 115, 22, 0.15); }
+  50% { border-color: rgba(249, 115, 22, 0.75); box-shadow: 0 0 24px rgba(249, 115, 22, 0.45); }
+}
+
+.animate-glow-orange {
+  animation: border-glow-orange 3.2s ease-in-out infinite;
+}
+
